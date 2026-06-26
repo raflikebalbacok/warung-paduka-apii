@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasir Warung Sembako Pak Adi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #1a3a2a;
+  --green-mid: #2e7d52;
+  --green-light: #4caf80;
+  --green-pale: #e8f5ee;
+  --green-mint: #a8e6c8;
+  --accent-red: #e05252;
+  --accent-yellow: #f0a500;
+  --accent-blue: #3a7bd5;
+  --bg: #f4f6f2;
+  --bg-card: #ffffff;
+  --border: #dde3d8;
+  --text: #1a2318;
+  --text-2: #4a5e42;
+  --text-3: #7a8e72;
+  --shadow: 0 2px 12px rgba(26,58,42,0.08);
+  --shadow-lg: 0 8px 32px rgba(26,58,42,0.13);
+  --radius: 12px;
+  --radius-sm: 7px;
+  --sidebar-w: 220px;
+  --topbar-h: 60px;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ===== PAGES ===== */
+.page { display: none; }
+.page.active { display: flex; min-height: 100vh; }
+
+/* ===== LOGIN ===== */
+#page-login {
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0f2419 0%, #1a3a2a 50%, #2e7d52 100%);
+  position: relative; overflow: hidden;
+}
+#page-login::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.login-card {
+  background: white; border-radius: 20px; padding: 44px 40px;
+  width: 380px; box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  position: relative; z-index: 1;
+  animation: slideUp 0.5s ease;
+}
+@keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.login-logo {
+  width: 64px; height: 64px; background: var(--green-dark); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(26,58,42,0.3);
+}
+.login-title { text-align: center; margin-bottom: 28px; }
+.login-title h2 { font-size: 20px; font-weight: 800; color: var(--green-dark); }
+.login-title p { font-size: 13px; color: var(--text-3); margin-top: 4px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.form-input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-family: var(--font); font-size: 14px;
+  color: var(--text); background: var(--bg); outline: none; transition: border 0.2s;
+}
+.form-input:focus { border-color: var(--green-mid); background: white; }
+.form-check { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.form-check input { accent-color: var(--green-dark); width: 15px; height: 15px; }
+.form-check label { font-size: 13px; color: var(--text-2); cursor: pointer; }
+.btn-login {
+  width: 100%; padding: 13px; background: var(--green-dark); color: var(--green-mint);
+  border: none; border-radius: var(--radius-sm); font-family: var(--font);
+  font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-login:hover { background: var(--green-mid); transform: translateY(-1px); }
+.btn-login:active { transform: translateY(0); }
+
+/* ===== MAIN LAYOUT ===== */
+#page-main { flex-direction: row; }
+.sidebar {
+  width: var(--sidebar-w); background: var(--green-dark); min-height: 100vh;
+  display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0;
+  z-index: 100; transition: width 0.3s;
+}
+.sidebar-header {
+  padding: 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 11px;
+}
+.sidebar-logo {
+  width: 38px; height: 38px; background: var(--green-mid); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.sidebar-brand { overflow: hidden; }
+.sidebar-brand strong { display: block; font-size: 13px; color: white; font-weight: 700; white-space: nowrap; }
+.sidebar-brand span { font-size: 11px; color: var(--green-mint); opacity: 0.8; white-space: nowrap; }
+.sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
+.nav-section-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.3);
+  padding: 10px 8px 4px; text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 10px;
+  border-radius: 8px; cursor: pointer; color: rgba(255,255,255,0.6);
+  font-size: 13px; font-weight: 500; margin-bottom: 2px; transition: all 0.15s;
+  position: relative; white-space: nowrap; overflow: hidden;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: var(--green-mid); color: white; }
+.nav-item .nav-icon { font-size: 17px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto; background: var(--accent-red); color: white;
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; flex-shrink: 0;
+}
+.sidebar-footer {
+  padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.user-card { display: flex; align-items: center; gap: 10px; }
+.user-avatar {
+  width: 34px; height: 34px; background: var(--green-mid); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--green-mint); flex-shrink: 0;
+}
+.user-info { overflow: hidden; }
+.user-name { font-size: 12px; font-weight: 600; color: white; white-space: nowrap; }
+.user-role { font-size: 10px; color: rgba(255,255,255,0.45); white-space: nowrap; }
+.logout-btn {
+  margin-left: auto; background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.4); font-size: 16px; padding: 4px; transition: color 0.2s;
+}
+.logout-btn:hover { color: var(--accent-red); }
+
+/* ===== CONTENT AREA ===== */
+.content-area {
+  margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh;
+}
+.topbar {
+  height: var(--topbar-h); background: white; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 14px; padding: 0 24px; position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-size: 16px; font-weight: 700; color: var(--green-dark); flex: 1; }
+.topbar-search {
+  display: flex; align-items: center; gap: 8px; background: var(--bg);
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 7px 13px;
+  width: 260px;
+}
+.topbar-search input {
+  border: none; background: none; font-family: var(--font); font-size: 13px;
+  color: var(--text); outline: none; width: 100%;
+}
+.topbar-icon {
+  width: 36px; height: 36px; border-radius: 8px; background: var(--bg);
+  border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; transition: background 0.15s;
+}
+.topbar-icon:hover { background: var(--green-pale); }
+.topbar-time { font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+.inner { padding: 24px; flex: 1; }
+
+/* ===== SUB-PAGES ===== */
+.subpage { display: none; }
+.subpage.active { display: block; }
+
+/* ===== DASHBOARD ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--bg-card); border-radius: var(--radius); padding: 20px;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 6px; transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-label { font-size: 12px; color: var(--text-3); font-weight: 500; }
+.stat-value { font-size: 22px; font-weight: 800; color: var(--green-dark); font-family: var(--mono); }
+.stat-value.green { color: var(--green-mid); }
+.stat-value.red { color: var(--accent-red); }
+.stat-icon { font-size: 22px; margin-bottom: 4px; }
+.stat-change { font-size: 11px; color: var(--green-light); font-weight: 600; }
+
+.charts-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 24px; }
+.card {
+  background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.card-title { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+.card-body { padding: 16px 20px; }
+.chart-bars {
+  display: flex; align-items: flex-end; gap: 8px; height: 120px; padding: 8px 0;
+}
+.chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; }
+.chart-bar {
+  width: 100%; background: var(--green-dark); border-radius: 4px 4px 0 0;
+  transition: background 0.2s; cursor: pointer; min-height: 4px;
+}
+.chart-bar:hover { background: var(--green-mid); }
+.chart-bar.today { background: var(--green-light); }
+.chart-label { font-size: 10px; color: var(--text-3); }
+.bestseller-list { display: flex; flex-direction: column; gap: 10px; }
+.bestseller-item {
+  display: flex; align-items: center; gap: 10px;
+}
+.bs-rank {
+  width: 22px; height: 22px; border-radius: 6px; background: var(--green-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--green-dark); flex-shrink: 0;
+}
+.bs-rank.gold { background: #fff3cd; color: #856404; }
+.bs-name { font-size: 13px; color: var(--text); font-weight: 500; flex: 1; }
+.bs-count { font-size: 12px; font-weight: 700; color: var(--green-mid); font-family: var(--mono); }
+
+/* ===== POS ===== */
+.pos-layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; height: calc(100vh - var(--topbar-h) - 48px); }
+.pos-products { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.pos-search {
+  display: flex; align-items: center; gap: 8px; background: white;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px;
+}
+.pos-search input { border: none; background: none; font-family: var(--font); font-size: 14px; color: var(--text); outline: none; flex: 1; }
+.cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.cat-tab {
+  padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border); color: var(--text-2);
+  background: white; transition: all 0.15s; white-space: nowrap;
+}
+.cat-tab:hover { border-color: var(--green-mid); color: var(--green-mid); }
+.cat-tab.active { background: var(--green-dark); color: var(--green-mint); border-color: var(--green-dark); }
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px; overflow-y: auto; padding-right: 4px; flex: 1;
+}
+.product-card {
+  background: white; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 14px 12px; cursor: pointer; transition: all 0.15s; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+}
+.product-card:hover { border-color: var(--green-mid); transform: translateY(-2px); box-shadow: var(--shadow); }
+.product-card:active { transform: scale(0.97); }
+.product-card.low-stock { border-color: #f0a500; }
+.product-emoji { font-size: 28px; }
+.product-name { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.product-price { font-size: 13px; font-weight: 700; color: var(--green-mid); font-family: var(--mono); }
+.product-stock { font-size: 10px; color: var(--text-3); }
+.low-badge { font-size: 9px; background: #fff3cd; color: #856404; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+
+/* CART */
+.cart-panel {
+  background: white; border-radius: var(--radius); border: 1.5px solid var(--border);
+  box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+}
+.cart-header {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-title { font-size: 14px; font-weight: 700; color: var(--green-dark); display: flex; align-items: center; gap: 8px; }
+.cart-badge {
+  background: var(--green-dark); color: var(--green-mint); font-size: 11px;
+  font-weight: 700; padding: 2px 8px; border-radius: 10px;
+}
+.clear-btn { font-size: 12px; color: var(--accent-red); cursor: pointer; font-weight: 600; }
+.clear-btn:hover { opacity: 0.7; }
+.cart-items { flex: 1; overflow-y: auto; padding: 10px 14px; }
+.cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-3); gap: 8px; }
+.cart-empty .emoji { font-size: 36px; }
+.cart-empty p { font-size: 13px; }
+.cart-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-item-emoji { font-size: 22px; width: 36px; text-align: center; flex-shrink: 0; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-price { font-size: 11px; color: var(--text-3); font-family: var(--mono); }
+.qty-ctrl { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.qty-btn {
+  width: 24px; height: 24px; border-radius: 6px; background: var(--bg);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; color: var(--text); font-weight: 700;
+  transition: background 0.15s; line-height: 1;
+}
+.qty-btn:hover { background: var(--green-pale); border-color: var(--green-mid); }
+.qty-val { font-size: 13px; font-weight: 700; min-width: 20px; text-align: center; }
+.cart-summary {
+  padding: 14px 16px; border-top: 1px solid var(--border); background: var(--bg);
+}
+.summary-row {
+  display: flex; justify-content: space-between; font-size: 13px;
+  color: var(--text-2); margin-bottom: 7px;
+}
+.summary-row.total {
+  font-size: 16px; font-weight: 800; color: var(--green-dark);
+  margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--border);
+  margin-bottom: 12px; font-family: var(--mono);
+}
+.pay-label { font-size: 11px; font-weight: 600; color: var(--text-3); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.05em; }
+.pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.pay-method {
+  padding: 8px 6px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 11px; font-weight: 600; color: var(--text-2); cursor: pointer;
+  text-align: center; background: white; transition: all 0.15s;
+}
+.pay-method:hover { border-color: var(--green-mid); }
+.pay-method.active { border-color: var(--green-dark); background: var(--green-pale); color: var(--green-dark); }
+.checkout-btn {
+  width: 100%; padding: 13px; background: var(--green-dark); color: var(--green-mint);
+  border: none; border-radius: 10px; font-family: var(--font); font-size: 14px;
+  font-weight: 700; cursor: pointer; transition: background 0.2s;
+}
+.checkout-btn:hover { background: var(--green-mid); }
+.checkout-btn:disabled { background: var(--border); color: var(--text-3); cursor: not-allowed; }
+
+/* ===== TABLE PAGES (PRODUK, STOK, TRANSAKSI) ===== */
+.page-actions {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+}
+.search-bar {
+  display: flex; align-items: center; gap: 8px; background: white;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 9px 14px; flex: 1;
+}
+.search-bar input { border: none; background: none; font-family: var(--font); font-size: 13px; color: var(--text); outline: none; flex: 1; }
+.btn-primary {
+  display: flex; align-items: center; gap: 7px; padding: 10px 18px;
+  background: var(--green-dark); color: var(--green-mint); border: none;
+  border-radius: var(--radius-sm); font-family: var(--font); font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: background 0.2s; white-space: nowrap;
+}
+.btn-primary:hover { background: var(--green-mid); }
+.btn-secondary {
+  display: flex; align-items: center; gap: 7px; padding: 10px 16px;
+  background: white; color: var(--text-2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-family: var(--font); font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.btn-secondary:hover { border-color: var(--green-mid); color: var(--green-dark); }
+
+.data-table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.data-table thead tr { background: var(--green-dark); }
+.data-table th { padding: 13px 16px; text-align: left; font-size: 12px; font-weight: 600; color: var(--green-mint); letter-spacing: 0.03em; white-space: nowrap; }
+.data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+.data-table tbody tr:hover { background: var(--green-pale); }
+.data-table td { padding: 12px 16px; font-size: 13px; color: var(--text); }
+.data-table td:last-child { text-align: right; }
+.tbl-wrap { overflow: auto; border-radius: var(--radius); }
+.pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; background: white; border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius); font-size: 12px; color: var(--text-3);
+}
+.pagination-btns { display: flex; gap: 5px; }
+.pg-btn {
+  width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border);
+  background: white; cursor: pointer; font-size: 12px; font-family: var(--font);
+  transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.pg-btn.active { background: var(--green-dark); color: var(--green-mint); border-color: var(--green-dark); }
+.pg-btn:hover:not(.active) { border-color: var(--green-mid); }
+.action-btns { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.icon-btn {
+  width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border);
+  background: white; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.icon-btn.edit:hover { background: #e8f4fd; border-color: var(--accent-blue); }
+.icon-btn.del:hover { background: #fdecea; border-color: var(--accent-red); }
+
+/* STATUS BADGES */
+.badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; display: inline-block; }
+.badge.ok { background: #e8f5ee; color: #1a7a47; }
+.badge.warn { background: #fff3cd; color: #856404; }
+.badge.danger { background: #fdecea; color: #c0392b; }
+.badge.blue { background: #e8f0fd; color: #2563b0; }
+
+/* LAPORAN */
+.laporan-filter {
+  display: flex; align-items: center; gap: 10px; background: white;
+  border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px;
+  margin-bottom: 20px; flex-wrap: wrap;
+}
+.filter-label { font-size: 13px; color: var(--text-3); font-weight: 500; }
+.filter-input {
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 7px 12px;
+  font-family: var(--font); font-size: 13px; color: var(--text); outline: none;
+  background: var(--bg); transition: border 0.2s;
+}
+.filter-input:focus { border-color: var(--green-mid); background: white; }
+.lap-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.lap-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 999;
+  display: none;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white; border-radius: 16px; padding: 28px 32px;
+  width: 440px; box-shadow: 0 24px 64px rgba(0,0,0,0.25); animation: slideUp 0.25s ease;
+}
+.modal-title { font-size: 17px; font-weight: 800; color: var(--green-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.modal-footer { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+.btn-cancel {
+  padding: 10px 20px; border: 1.5px solid var(--border); border-radius: 8px;
+  background: white; font-family: var(--font); font-size: 13px; font-weight: 600;
+  cursor: pointer; color: var(--text-2);
+}
+.btn-save {
+  padding: 10px 24px; background: var(--green-dark); color: var(--green-mint);
+  border: none; border-radius: 8px; font-family: var(--font); font-size: 13px;
+  font-weight: 700; cursor: pointer;
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; background: var(--green-dark);
+  color: var(--green-mint); padding: 12px 20px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+  transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 9999;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* STRUK MODAL */
+.struk {
+  font-family: var(--mono); text-align: center;
+  border: 2px dashed var(--border); border-radius: 10px; padding: 20px; margin-top: 16px;
+}
+.struk h3 { font-size: 16px; color: var(--green-dark); margin-bottom: 4px; }
+.struk .struk-no { font-size: 11px; color: var(--text-3); margin-bottom: 14px; }
+.struk-items { text-align: left; font-size: 12px; margin-bottom: 12px; }
+.struk-item { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #eee; }
+.struk-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; padding: 8px 0 4px; border-top: 2px solid var(--green-dark); }
+.struk-bayar { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); }
+.struk-kembalian { display: flex; justify-content: space-between; font-size: 12px; color: var(--green-mid); font-weight: 700; }
+.struk-thanks { font-size: 12px; color: var(--text-3); margin-top: 12px; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+/* INPUT BAYAR */
+.input-bayar-wrap { margin-top: 8px; }
+.input-bayar-label { font-size: 12px; color: var(--text-3); margin-bottom: 5px; }
+.input-bayar { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--green-dark); outline: none; }
+.input-bayar:focus { border-color: var(--green-mid); }
+.kembalian-info { display: flex; justify-content: space-between; background: var(--green-pale); border-radius: 7px; padding: 8px 12px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--green-dark); }
+@media (max-width: 768px){
+
+  .sidebar{
+    width:100%;
+    position:relative;
+    height:auto;
+  }
+
+  .page-main{
+    flex-direction:column;
+  }
+
+  .content-area{
+    width:100%;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
+
+  .charts-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pos-layout{
+    grid-template-columns:1fr;
+  }
+
+  .products-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .topbar-search{
+    display:none;
+  }
+
+  .page-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary{
+    width:100%;
+    justify-content:center;
+  }
+}
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media screen and (max-width:768px){
+
+  .sidebar{
+    width:100%;
+    position:relative;
+    height:auto;
+  }
+
+  .content-area{
+    margin-left:0 !important;
+    width:100%;
+  }
+
+  .page-main{
+    flex-direction:column;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
+
+  .charts-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pos-layout{
+    grid-template-columns:1fr;
+  }
+
+  .products-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .topbar{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .topbar-search{
+    width:100%;
+  }
+
+  .topbar-search input{
+    width:100%;
+  }
+
+  .page-actions{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .page-actions button{
+    width:100%;
+  }
+
+  table{
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+
+  .modal{
+    width:95%;
+    max-height:90vh;
+    overflow-y:auto;
+  }
+
+  .btn-primary,
+  .btn-secondary{
+    width:100%;
+  }
+
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page active">
+  <div class="login-card">
+    <div class="login-logo">🏪</div>
+    <div class="login-title">
+      <h2>Warung Sembako Pak Adi</h2>
+      <p>Sistem Kasir Digital</p>
+    </div>
+    <div class="form-group">
+      <label>Username</label>
+      <input class="form-input" id="login-user" type="text" placeholder="Masukkan username" value="pakadi">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input class="form-input" id="login-pass" type="password" placeholder="Masukkan password" value="12345">
+    </div>
+    <div class="form-check">
+      <input type="checkbox" id="remember" checked>
+      <label for="remember">Ingat saya</label>
+    </div>
+    <button class="btn-login" onclick="doLogin()">MASUK</button>
+  </div>
+</div>
+
+<!-- ===== MAIN PAGE ===== -->
+<div id="page-main" class="page">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🏪</div>
+      <div class="sidebar-brand">
+        <strong>Warung Pak Adi</strong>
+        <span>Sembako Makmur</span>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Menu Utama</div>
+      <div class="nav-item active" onclick="showSub('dashboard', this)">
+        <span class="nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="showSub('pos', this)">
+        <span class="nav-icon">🛒</span> POS (Kasir)
+      </div>
+      <div class="nav-item" onclick="showSub('produk', this)">
+        <span class="nav-icon">📦</span> Produk
+      </div>
+      <div class="nav-item" onclick="showSub('stok', this)">
+        <span class="nav-icon">📋</span> Stok
+        <span class="nav-badge" id="stok-badge">2</span>
+      </div>
+      <div class="nav-section-label">Laporan</div>
+      <div class="nav-item" onclick="showSub('laporan', this)">
+        <span class="nav-icon">📊</span> Laporan Penjualan
+      </div>
+      <div class="nav-item" onclick="showSub('transaksi', this)">
+        <span class="nav-icon">🧾</span> Riwayat Transaksi
+      </div>
+      <div class="nav-section-label">Sistem</div>
+      <div class="nav-item" onclick="showSub('user', this)">
+        <span class="nav-icon">👤</span> User
+      </div>
+      <div class="nav-item" onclick="showSub('pengaturan', this)">
+        <span class="nav-icon">⚙️</span> Pengaturan
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">PA</div>
+        <div class="user-info">
+          <div class="user-name">Pak Adi</div>
+          <div class="user-role">Pemilik · Shift Pagi</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Logout">🚪</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content-area">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Cari produk, transaksi...">
+      </div>
+      <div class="topbar-icon" title="Notifikasi">🔔</div>
+      <div class="topbar-time" id="topbar-time"></div>
+    </div>
+
+    <div class="inner">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div id="sub-dashboard" class="subpage active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Pendapatan Hari Ini</div>
+            <div class="stat-value green">Rp 1.850.000</div>
+            <div class="stat-change">↑ 12% dari kemarin</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🧾</div>
+            <div class="stat-label">Total Transaksi</div>
+            <div class="stat-value">64</div>
+            <div class="stat-change">↑ 8 transaksi</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-label">Produk Terjual</div>
+            <div class="stat-value">218</div>
+            <div class="stat-change">↑ dari 198 kemarin</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-label">Stok Menipis</div>
+            <div class="stat-value red">4</div>
+            <div class="stat-change" style="color:var(--accent-red);">Perlu restok segera</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📈 Grafik Penjualan (7 Hari Terakhir)</div>
+            </div>
+            <div class="card-body">
+              <div class="chart-bars" id="chart-bars">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🏆 Produk Terlaris</div>
+            </div>
+            <div class="card-body">
+              <div class="bestseller-list" id="bestseller-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔔 Stok Menipis</div></div>
+            <div class="card-body">
+              <table class="data-table" style="margin:0;">
+                <thead><tr><th>Produk</th><th>Stok</th><th>Minimum</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Gula Pasir 1kg</td><td>4 kg</td><td>10 kg</td><td><span class="badge warn">MENIPIS</span></td></tr>
+                  <tr><td>Telur Ayam</td><td>3 butir</td><td>15 butir</td><td><span class="badge warn">MENIPIS</span></td></tr>
+                  <tr><td>Sabun Colek</td><td>2 pcs</td><td>10 pcs</td><td><span class="badge danger">KRITIS</span></td></tr>
+                  <tr><td>Kecap Manis 140ml</td><td>1 btl</td><td>5 btl</td><td><span class="badge danger">KRITIS</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🧾 Transaksi Terakhir</div></div>
+            <div class="card-body">
+              <table class="data-table" style="margin:0;">
+                <thead><tr><th>Waktu</th><th>Total</th><th>Bayar</th></tr></thead>
+                <tbody id="recent-trx"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== POS ===== -->
+      <div id="sub-pos" class="subpage">
+        <div class="pos-layout">
+          <div class="pos-products">
+            <div class="pos-search">
+              <span>🔍</span>
+              <input type="text" placeholder="Cari produk atau scan barcode..." id="pos-search-input" oninput="filterProducts()">
+              <span style="font-size:18px;cursor:pointer;">📷</span>
+            </div>
+            <div class="cat-tabs" id="cat-tabs"></div>
+            <div class="products-grid" id="products-grid"></div>
+          </div>
+          <div class="cart-panel">
+            <div class="cart-header">
+              <div class="cart-title">🛒 Keranjang <span class="cart-badge" id="cart-badge">0</span></div>
+              <span class="clear-btn" onclick="clearCart()">Hapus semua</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <div class="cart-empty">
+                <span class="emoji">🛒</span>
+                <p>Belum ada produk</p>
+              </div>
+            </div>
+            <div class="cart-summary">
+              <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+              <div class="summary-row"><span>Diskon</span><span style="color:var(--green-mid);">Rp 0</span></div>
+              <div class="summary-row total"><span>TOTAL</span><span id="total-price">Rp 0</span></div>
+              <div class="input-bayar-wrap">
+                <div class="input-bayar-label">Uang Diterima (Rp)</div>
+                <input class="input-bayar" type="number" id="input-bayar" placeholder="0" oninput="hitungKembalian()">
+                <div class="kembalian-info" id="kembalian-info" style="display:none;">
+                  <span>Kembalian</span><span id="kembalian-val">Rp 0</span>
+                </div>
+              </div>
+              <div class="pay-label" style="margin-top:10px;">Metode Pembayaran</div>
+              <div class="pay-methods">
+                <div class="pay-method active" onclick="selectPay(this)">💵 Tunai</div>
+                <div class="pay-method" onclick="selectPay(this)">📱 QRIS</div>
+                <div class="pay-method" onclick="selectPay(this)">👜 E-Wallet</div>
+                <div class="pay-method" onclick="selectPay(this)">💳 Transfer</div>
+              </div>
+              <button class="checkout-btn" id="checkout-btn" onclick="checkout()" disabled>Proses Pembayaran →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PRODUK ===== -->
+      <div id="sub-produk" class="subpage">
+        <div class="page-actions">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Cari nama produk atau kategori..." oninput="filterTable('tbl-produk', this.value)">
+          </div>
+          <button class="btn-secondary">📥 Import</button>
+          <button class="btn-primary" onclick="openModal('modal-produk')">+ Tambah Produk</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-table" id="tbl-produk">
+            <thead><tr><th>No</th><th>Nama Produk</th><th>Kategori</th><th>Harga Jual</th><th>Stok</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+            <tbody id="tbody-produk"></tbody>
+          </table>
+          <div class="pagination">
+            <span id="pag-produk-info"></span>
+            <div class="pagination-btns" id="pag-produk"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STOK ===== -->
+      <div id="sub-stok" class="subpage">
+        <div class="page-actions">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Cari nama bahan..." oninput="filterTable('tbl-stok', this.value)">
+          </div>
+          <button class="btn-secondary">📊 Export</button>
+          <button class="btn-primary" onclick="openModal('modal-stok')">+ Tambah Stok</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-table" id="tbl-stok">
+            <thead><tr><th>No</th><th>Nama Bahan</th><th>Satuan</th><th>Stok</th><th>Min. Stok</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+            <tbody id="tbody-stok"></tbody>
+          </table>
+          <div class="pagination">
+            <span id="pag-stok-info"></span>
+            <div class="pagination-btns" id="pag-stok"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LAPORAN ===== -->
+      <div id="sub-laporan" class="subpage">
+        <div class="laporan-filter">
+          <span class="filter-label">Dari:</span>
+          <input class="filter-input" type="date" value="2026-05-01">
+          <span class="filter-label">Sampai:</span>
+          <input class="filter-input" type="date" value="2026-05-07">
+          <button class="btn-primary" onclick="showToast('📊 Laporan diperbarui!')">🔍 Tampilkan</button>
+          <button class="btn-secondary" onclick="showToast('📥 Export berhasil!')">📥 Export Excel</button>
+        </div>
+        <div class="lap-stats">
+          <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Total Penjualan</div><div class="stat-value green">Rp 9.250.000</div></div>
+          <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-label">Total Transaksi</div><div class="stat-value">312</div></div>
+          <div class="stat-card"><div class="stat-icon">🛒</div><div class="stat-label">Rata-rata per Order</div><div class="stat-value">Rp 29.647</div></div>
+        </div>
+        <div class="lap-charts">
+          <div class="card">
+            <div class="card-header"><div class="card-title">📊 Grafik Penjualan Harian</div></div>
+            <div class="card-body">
+              <div class="chart-bars" id="lap-chart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🏆 Produk Terlaris Minggu Ini</div></div>
+            <div class="card-body">
+              <div class="bestseller-list" id="lap-bestseller"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TRANSAKSI ===== -->
+      <div id="sub-transaksi" class="subpage">
+        <div class="page-actions">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Cari no. transaksi atau tanggal..." oninput="filterTable('tbl-trx', this.value)">
+          </div>
+          <button class="btn-secondary" onclick="showToast('📥 Export berhasil!')">📥 Export</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-table" id="tbl-trx">
+            <thead><tr><th>No. Transaksi</th><th>Tanggal & Waktu</th><th>Kasir</th><th>Item</th><th>Total</th><th>Metode</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+            <tbody id="tbody-trx"></tbody>
+          </table>
+          <div class="pagination">
+            <span id="pag-trx-info"></span>
+            <div class="pagination-btns" id="pag-trx"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== USER ===== -->
+      <div id="sub-user" class="subpage">
+        <div class="page-actions">
+          <div class="search-bar"><span>🔍</span><input type="text" placeholder="Cari user..."></div>
+          <button class="btn-primary" onclick="showToast('✅ Fitur segera hadir!')">+ Tambah User</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-table">
+            <thead><tr><th>No</th><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Pak Adi</td><td>pakadi</td><td><span class="badge blue">Pemilik</span></td><td><span class="badge ok">Aktif</span></td><td><div class="action-btns"><div class="icon-btn edit">✏️</div></div></td></tr>
+              <tr><td>2</td><td>Bu Sari</td><td>busari</td><td><span class="badge">Kasir</span></td><td><span class="badge ok">Aktif</span></td><td><div class="action-btns"><div class="icon-btn edit">✏️</div><div class="icon-btn del">🗑️</div></div></td></tr>
+              <tr><td>3</td><td>Dodi</td><td>dodi99</td><td><span class="badge">Kasir</span></td><td><span class="badge warn">Nonaktif</span></td><td><div class="action-btns"><div class="icon-btn edit">✏️</div><div class="icon-btn del">🗑️</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PENGATURAN ===== -->
+      <div id="sub-pengaturan" class="subpage">
+        <div class="card" style="max-width:560px;">
+          <div class="card-header"><div class="card-title">⚙️ Pengaturan Toko</div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group"><label>Nama Toko</label><input class="form-input" value="Warung Sembako Pak Adi"></div>
+            <div class="form-group"><label>Alamat</label><input class="form-input" value="Jl. Merdeka No. 12, Jakarta"></div>
+            <div class="form-group"><label>No. Telepon</label><input class="form-input" value="0812-3456-7890"></div>
+            <div class="form-group"><label>Catatan Struk</label><input class="form-input" value="Terima kasih sudah berbelanja!"></div>
+            <button class="btn-primary" style="width:fit-content;" onclick="showToast('✅ Pengaturan disimpan!')">💾 Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /inner -->
+  </div><!-- /content-area -->
+</div><!-- /page-main -->
+
+<!-- ===== MODAL TAMBAH PRODUK ===== -->
+<div class="modal-overlay" id="modal-produk">
+  <div class="modal">
+    <div class="modal-title">📦 Tambah Produk Baru</div>
+    <div class="form-group"><label>Nama Produk</label><input class="form-input" id="mp-nama" placeholder="cth: Beras Ramos 5kg"></div>
+    <div class="form-group"><label>Kategori</label>
+      <select class="form-input" id="mp-kat">
+        <option>Beras</option><option>Minyak</option><option>Gula</option><option>Mie & Sarden</option>
+        <option>Telur</option><option>Bumbu</option><option>Minuman</option><option>Snack</option><option>Sabun & Kebersihan</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Harga Jual (Rp)</label><input class="form-input" id="mp-harga" type="number" placeholder="0"></div>
+    <div class="form-group"><label>Stok Awal</label><input class="form-input" id="mp-stok" type="number" placeholder="0"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-produk')">Batal</button>
+      <button class="btn-save" onclick="saveProduk()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL TAMBAH STOK ===== -->
+<div class="modal-overlay" id="modal-stok">
+  <div class="modal">
+    <div class="modal-title">📋 Tambah / Update Stok</div>
+    <div class="form-group"><label>Nama Bahan</label><input class="form-input" id="ms-nama" placeholder="cth: Gula Pasir 1kg"></div>
+    <div class="form-group"><label>Satuan</label>
+      <select class="form-input" id="ms-satuan"><option>kg</option><option>pcs</option><option>botol</option><option>karung</option><option>liter</option><option>butir</option><option>bungkus</option></select>
+    </div>
+    <div class="form-group">
+  <label>Harga Jual</label>
+  <input class="form-input" id="ms-harga" type="number" placeholder="0">
+</div>
+    <div class="form-group"><label>Jumlah Stok</label><input class="form-input" id="ms-stok" type="number" placeholder="0"></div>
+    <div class="form-group"><label>Stok Minimum</label><input class="form-input" id="ms-min" type="number" placeholder="0"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-stok')">Batal</button>
+      <button onclick="tambahBarang()">+ Tambah Barang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL STRUK ===== -->
+<div class="modal-overlay" id="modal-struk">
+  <div class="modal">
+    <div class="modal-title">🧾 Transaksi Berhasil!</div>
+    <div class="struk" id="struk-content"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-struk');resetCart()">Selesai</button>
+      <button class="btn-save" onclick="showToast('🖨️ Struk dicetak!');closeModal('modal-struk');resetCart()">🖨️ Cetak Struk</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const savedProduk = localStorage.getItem('produk');
+if(savedProduk){
+  PRODUCTS.length = 0;
+  PRODUCTS.push(...JSON.parse(savedProduk));
+}
+
+const savedStok = localStorage.getItem('stok');
+if(savedStok){
+  stokData = JSON.parse(savedStok);
+}
+const savedTransaksi = localStorage.getItem('transactions');
+
+if(savedTransaksi){
+  transactions = JSON.parse(savedTransaksi);
+}
+const PRODUCTS = [
+  { id:1, name:'Beras Ramos 5kg', cat:'Beras', price:72000, stock:24, emoji:'🌾', min:5 },
+  { id:2, name:'Minyak Goreng 1L', cat:'Minyak', price:18500, stock:48, emoji:'🫙', min:10 },
+  { id:3, name:'Gula Pasir 1kg', cat:'Gula', price:14000, stock:4, emoji:'🍬', min:10 },
+  { id:4, name:'Indomie Goreng', cat:'Mie & Sarden', price:3500, stock:120, emoji:'🍜', min:20 },
+  { id:5, name:'Telur Ayam', cat:'Telur', price:2500, stock:3, emoji:'🥚', min:15 },
+  { id:6, name:'Aqua 600ml', cat:'Minuman', price:4000, stock:60, emoji:'💧', min:12 },
+  { id:7, name:'Garam Halus 250g', cat:'Bumbu', price:3000, stock:30, emoji:'🧂', min:5 },
+  { id:8, name:'Sabun Lifebuoy', cat:'Sabun & Kebersihan', price:6500, stock:30, emoji:'🧼', min:8 },
+  { id:9, name:'Kecap Manis 140ml', cat:'Bumbu', price:8000, stock:1, emoji:'🍯', min:5 },
+  { id:10, name:'Teh Celup 25s', cat:'Minuman', price:9500, stock:25, emoji:'🍵', min:5 },
+  { id:11, name:'Sabun Colek', cat:'Sabun & Kebersihan', price:4000, stock:2, emoji:'🧽', min:10 },
+  { id:12, name:'Mie Sedaap Goreng', cat:'Mie & Sarden', price:3700, stock:80, emoji:'🍝', min:20 },
+  { id:13, name:'Beras Cap Ayam 5kg', cat:'Beras', price:68000, stock:10, emoji:'🌾', min:5 },
+  { id:14, name:'Sarden ABC 155g', cat:'Mie & Sarden', price:15000, stock:18, emoji:'🐟', min:5 },
+];
+
+let cart = {};
+let activePayMethod = 'Tunai';
+let transactions = JSON.parse(localStorage.getItem('transactions')) || [
+  {no:'TRX001',tgl:'07/05/2026 10:25',kasir:'Pak Adi',items:3,total:126500,pay:'Tunai',status:'Lunas'},
+  {no:'TRX002',tgl:'07/05/2026 10:18',kasir:'Bu Sari',items:1,total:72000,pay:'QRIS',status:'Lunas'},
+  {no:'TRX003',tgl:'07/05/2026 09:55',kasir:'Pak Adi',items:5,total:38000,pay:'Tunai',status:'Lunas'},
+  {no:'TRX004',tgl:'06/05/2026 14:40',kasir:'Pak Adi',items:8,total:210000,pay:'Transfer',status:'Lunas'},
+  {no:'TRX005',tgl:'06/05/2026 11:20',kasir:'Bu Sari',items:2,total:55000,pay:'E-Wallet',status:'Lunas'}
+];
+let currentCat = 'Semua';
+let stokData = PRODUCTS.map(p => ({ id:p.id, name:p.name, satuan:'pcs', stok:p.stock, min:p.min }));
+
+// ===== LOGIN =====
+function doLogin() {
+  const u = document.getElementById('login-user').value;
+  const p = document.getElementById('login-pass').value;
+  if(u && p) {
+    document.getElementById('page-login').classList.remove('active');
+    document.getElementById('page-main').classList.add('active');
+    initApp();
+  }
+}
+document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogout() {
+  document.getElementById('page-main').classList.remove('active');
+  document.getElementById('page-login').classList.add('active');
+}
+
+// ===== NAVIGATION =====
+function showSub(id, el) {
+  document.querySelectorAll('.subpage').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sub-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  const titles = {dashboard:'Dashboard',pos:'POS — Kasir',produk:'Manajemen Produk',stok:'Manajemen Stok',laporan:'Laporan Penjualan',transaksi:'Riwayat Transaksi',user:'Manajemen User',pengaturan:'Pengaturan Toko'};
+  document.getElementById('topbar-title').textContent = titles[id]||id;
+}
+
+// ===== CLOCK =====
+function updateClock() {
+  const now = new Date();
+  document.getElementById('topbar-time').textContent =
+    now.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'}) + ' ' +
+    now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ===== INIT =====
+function initApp() {
+  updateClock(); setInterval(updateClock, 1000);
+  renderDashboard();
+  renderPOS();
+  renderProdukTable();
+  renderStokTable();
+  renderLaporan();
+  renderTrxTable();
+}
+
+// ===== DASHBOARD =====
+const weekData = [
+  {day:'Sen', val:1500000},
+  {day:'Sel', val:1720000},
+  {day:'Rab', val:1380000},
+  {day:'Kam', val:2100000},
+  {day:'Jum', val:1850000},
+  {day:'Sab', val:2450000},
+  {day:'Min', val:1850000},
+];
+const bestsellers = [
+  {name:'Beras Ramos 5kg', cnt:'38 karung'},
+  {name:'Minyak Goreng 1L', cnt:'29 botol'},
+  {name:'Gula Pasir 1kg', cnt:'24 kg'},
+  {name:'Indomie Goreng', cnt:'110 pcs'},
+  {name:'Telur Ayam', cnt:'80 butir'},
+];
+
+function renderDashboard() {
+  // Chart bars
+  const max = Math.max(...weekData.map(d=>d.val));
+  const cb = document.getElementById('chart-bars');
+  cb.innerHTML = weekData.map((d,i) => `
+    <div class="chart-bar-wrap">
+      <div class="chart-bar${i===6?' today':''}" style="height:${Math.round(d.val/max*100)}%;" title="Rp ${d.val.toLocaleString('id-ID')}"></div>
+      <div class="chart-label">${d.day}</div>
+    </div>`).join('');
+
+  // Bestsellers
+  const bl = document.getElementById('bestseller-list');
+  bl.innerHTML = bestsellers.map((b,i)=>`
+    <div class="bestseller-item">
+      <div class="bs-rank${i===0?' gold':''}">${i+1}</div>
+      <div class="bs-name">${b.name}</div>
+      <div class="bs-count">${b.cnt}</div>
+    </div>`).join('');
+
+  // Recent trx
+  const rt = document.getElementById('recent-trx');
+  const now = new Date();
+  rt.innerHTML = [
+    {t:'10:25',total:126500,pay:'Tunai'},
+    {t:'10:18',total:72000,pay:'QRIS'},
+    {t:'09:55',total:38000,pay:'Tunai'},
+    {t:'09:40',total:210000,pay:'Transfer'},
+  ].map(r=>`<tr><td>${r.t}</td><td style="font-family:var(--mono);font-weight:600;color:var(--green-mid);">Rp ${r.total.toLocaleString('id-ID')}</td><td>${r.pay}</td></tr>`).join('');
+}
+
+// ===== POS =====
+function renderPOS() {
+  const cats = ['Semua', ...new Set(PRODUCTS.map(p=>p.cat))];
+  document.getElementById('cat-tabs').innerHTML = cats.map(c=>
+    `<div class="cat-tab${c===currentCat?' active':''}" onclick="selectCat('${c}',this)">${c}</div>`
+  ).join('');
+  renderProducts();
+}
+
+function selectCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts();
+}
+
+function renderProducts() {
+  const q = document.getElementById('pos-search-input')?.value.toLowerCase() || '';
+  let prods = PRODUCTS;
+  if(currentCat !== 'Semua') prods = prods.filter(p=>p.cat===currentCat);
+  if(q) prods = prods.filter(p=>p.name.toLowerCase().includes(q));
+  document.getElementById('products-grid').innerHTML = prods.map(p=>`
+    <div class="product-card${p.stock<=p.min?' low-stock':''}" onclick="addToCart(${p.id})">
+      <div class="product-emoji">${p.emoji}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">Rp ${p.price.toLocaleString('id-ID')}</div>
+      <div class="product-stock">Stok: ${p.stock}</div>
+      ${p.stock<=p.min?'<span class="low-badge">⚠ Hampir Habis</span>':''}
+    </div>`).join('');
+}
+
+function filterProducts() { renderProducts(); }
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  if(cart[id]) cart[id].qty++;
+  else cart[id] = {...p, qty:1};
+  renderCart();
+  showToast(`✅ ${p.name} ditambahkan`);
+}
+
+function changeQty(id, delta) {
+  if(!cart[id]) return;
+  cart[id].qty += delta;
+  if(cart[id].qty <= 0) delete cart[id];
+  renderCart();
+}
+
+function clearCart() { cart = {}; document.getElementById('input-bayar').value=''; document.getElementById('kembalian-info').style.display='none'; renderCart(); }
+
+function renderCart() {
+  const items = Object.values(cart);
+  const count = items.reduce((a,b)=>a+b.qty,0);
+  const total = items.reduce((a,b)=>a+b.price*b.qty,0);
+  document.getElementById('cart-badge').textContent = count;
+  document.getElementById('subtotal').textContent = 'Rp '+total.toLocaleString('id-ID');
+  document.getElementById('total-price').textContent = 'Rp '+total.toLocaleString('id-ID');
+  document.getElementById('checkout-btn').disabled = count === 0;
+  const ci = document.getElementById('cart-items');
+  if(items.length === 0) {
+    ci.innerHTML = `<div class="cart-empty"><span class="emoji">🛒</span><p>Belum ada produk</p></div>`;
+    return;
+  }
+  ci.innerHTML = items.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">Rp ${(item.price*item.qty).toLocaleString('id-ID')}</div>
+      </div>
+      <div class="qty-ctrl">
+        <div class="qty-btn" onclick="changeQty(${item.id},-1)">−</div>
+        <div class="qty-val">${item.qty}</div>
+        <div class="qty-btn" onclick="changeQty(${item.id},1)">+</div>
+      </div>
+    </div>`).join('');
+  hitungKembalian();
+}
+
+function selectPay(el) {
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+  activePayMethod = el.textContent.trim().replace(/[^a-zA-Z]/g,'');
+  const isTunai = el.textContent.includes('Tunai');
+  document.querySelector('.input-bayar-wrap').style.display = isTunai ? 'block' : 'none';
+}
+
+function hitungKembalian() {
+  const total = Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);
+  const bayar = parseInt(document.getElementById('input-bayar').value)||0;
+  const info = document.getElementById('kembalian-info');
+  if(bayar > 0) {
+    const kembalian = bayar - total;
+    info.style.display = 'flex';
+    document.getElementById('kembalian-val').textContent = (kembalian>=0?'Rp ':'- Rp ') + Math.abs(kembalian).toLocaleString('id-ID');
+    info.style.background = kembalian<0 ? '#fdecea' : 'var(--green-pale)';
+    info.style.color = kembalian<0 ? '#c0392b' : 'var(--green-dark)';
+  } else { info.style.display = 'none'; }
+}
+
+function checkout() {
+  const items = Object.values(cart);
+  if(!items.length) return;
+  const total = items.reduce((a,b)=>a+b.price*b.qty,0);
+  const bayar = parseInt(document.getElementById('input-bayar').value)||total;
+  const kembalian = bayar - total;
+  const no = 'TRX'+Date.now().toString().slice(-6);
+  const now = new Date();
+  const tgl = now.toLocaleString('id-ID');
+
+  transactions.unshift({no, tgl, kasir:'Pak Adi', items: items.length, total, pay:activePayMethod, status:'Lunas'});
+  localStorage.setItem(
+  'transactions',
+  JSON.stringify(transactions)
+);
+  // kurangi stok otomatis
+
+items.forEach(item => {
+
+  let produk = PRODUCTS.find(p => p.id === item.id);
+
+  if(produk){
+    produk.stock -= item.qty;
+  }
+
+});
+stokData = PRODUCTS.map(p => ({
+  id:p.id,
+  name:p.name,
+  satuan:'pcs',
+  stok:p.stock,
+  min:p.min
+}));
+
+  const struk = `
+    <h3>🏪 Warung Sembako Pak Adi</h3>
+    <div class="struk-no">No: ${no} | ${tgl}</div>
+    <div class="struk-items">
+      ${items.map(i=>`<div class="struk-item"><span>${i.name} x${i.qty}</span><span>Rp ${(i.price*i.qty).toLocaleString('id-ID')}</span></div>`).join('')}
+    </div>
+    <div class="struk-total"><span>TOTAL</span><span>Rp ${total.toLocaleString('id-ID')}</span></div>
+    <div class="struk-bayar"><span>Dibayar (${activePayMethod})</span><span>Rp ${bayar.toLocaleString('id-ID')}</span></div>
+    <div class="struk-kembalian"><span>Kembalian</span><span>Rp ${Math.max(0,kembalian).toLocaleString('id-ID')}</span></div>
+    <div class="struk-thanks">Terima kasih sudah berbelanja! 🙏</div>`;
+  document.getElementById('struk-content').innerHTML = struk;
+  openModal('modal-struk');
+  renderTrxTable();
+  renderProdukTable()
+  renderStokTable()
+  renderProducts();
+}
+
+function resetCart() { cart = {}; document.getElementById('input-bayar').value=''; document.getElementById('kembalian-info').style.display='none'; renderCart(); }
+
+// ===== PRODUK TABLE =====
+function renderProdukTable() {
+  const rows = PRODUCTS.map((p,i)=>`
+    <tr>
+      <td>${i+1}</td><td>${p.name}</td><td>${p.cat}</td>
+      <td style="font-family:var(--mono);">Rp ${p.price.toLocaleString('id-ID')}</td>
+      <td>${p.stock}</td>
+      <td><span class="badge ${p.stock<=p.min?'warn':'ok'}">${p.stock<=p.min?'MENIPIS':'AMAN'}</span></td>
+     <td>
+  <span class="badge ok">Aktif</span>
+</td>
+    </tr>`).join('');
+  document.getElementById('tbody-produk').innerHTML = rows;
+  document.getElementById('pag-produk-info').textContent = `Menampilkan 1 - ${PRODUCTS.length} dari ${PRODUCTS.length} data`;
+  document.getElementById('pag-produk').innerHTML = `<div class="pg-btn active">1</div><div class="pg-btn">2</div>`;
+}
+
+// ===== STOK TABLE =====
+function renderStokTable() {
+
+  const rows = stokData.map((s,i)=>{
+    const pct = s.stok/s.min;
+    const badgeCls = s.stok<s.min?'danger':s.stok<s.min*2?'warn':'ok';
+    const badgeTxt = s.stok<s.min?'KRITIS':s.stok<s.min*2?'MENIPIS':'AMAN';
+    return `<tr>
+      <td>${i+1}</td><td>${s.name}</td><td>${s.satuan}</td>
+      <td style="font-family:var(--mono);font-weight:600;">${s.stok}</td>
+      <td>${s.min}</td>
+      <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>
+      <td>
+  <div class="action-btns">
+    <div class="icon-btn edit" onclick="editStok(${i})" title="Edit">✏️</div>
+    <div class="icon-btn del" onclick="hapusStok(${i})" title="Hapus">🗑️</div>
+  </div>
+</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tbody-stok').innerHTML = rows;
+  document.getElementById('pag-stok-info').textContent = `Menampilkan 1 - ${stokData.length} dari ${stokData.length} data`;
+  document.getElementById('pag-stok').innerHTML = `<div class="pg-btn active">1</div><div class="pg-btn">2</div>`;
+}
+// ===== EDIT & HAPUS STOK =====
+let editStokIndex = -1;
+
+function editStok(index){
+
+  editStokIndex = index;
+
+  const item = stokData[index];
+
+  document.getElementById('ms-nama').value = item.name;
+  document.getElementById('ms-satuan').value = item.satuan;
+  document.getElementById('ms-stok').value = item.stok;
+  document.getElementById('ms-min').value = item.min;
+
+  openModal('modal-stok');
+
+  showToast('✏️ Mode Edit Aktif');
+}
+
+function hapusStok(index){
+
+  if(!confirm('Yakin ingin menghapus data stok ini?')) return;
+
+  const namaBarang = stokData[index].name;
+
+  stokData.splice(index,1);
+
+  const produkIndex = PRODUCTS.findIndex(
+    p => p.name === namaBarang
+  );
+
+  if(produkIndex !== -1){
+    PRODUCTS.splice(produkIndex,1);
+  }
+
+  localStorage.setItem('produk', JSON.stringify(PRODUCTS));
+  localStorage.setItem('stok', JSON.stringify(stokData));
+
+  renderProdukTable();
+  renderProducts();
+  renderStokTable();
+
+  showToast('🗑️ Data stok berhasil dihapus');
+}
+
+// ===== LAPORAN =====
+function renderLaporan() {
+  const lapData = [
+    {day:'1 Mei',val:1200000},{day:'2 Mei',val:1750000},{day:'3 Mei',val:1380000},
+    {day:'4 Mei',val:2100000},{day:'5 Mei',val:1650000},{day:'6 Mei',val:1170000},
+  ];
+  const max = Math.max(...lapData.map(d=>d.val));
+  const lc = document.getElementById('lap-chart');
+  lc.innerHTML = lapData.map((d,i)=>`
+    <div class="chart-bar-wrap">
+      <div class="chart-bar" style="height:${Math.round(d.val/max*100)}%;" title="Rp ${d.val.toLocaleString('id-ID')}"></div>
+      <div class="chart-label">${d.day}</div>
+    </div>`).join('');
+
+  const lapBs = [
+    {name:'Beras Ramos 5kg',cnt:'180 kg'},{name:'Minyak Goreng 1L',cnt:'130 botol'},
+    {name:'Indomie Goreng',cnt:'520 pcs'},{name:'Gula Pasir 1kg',cnt:'95 kg'},
+    {name:'Telur Ayam',cnt:'380 butir'},
+  ];
+  document.getElementById('lap-bestseller').innerHTML = lapBs.map((b,i)=>`
+    <div class="bestseller-item">
+      <div class="bs-rank${i===0?' gold':''}">${i+1}</div>
+      <div class="bs-name">${b.name}</div>
+      <div class="bs-count">${b.cnt}</div>
+    </div>`).join('');
+}
+
+// ===== HAPUS TRANSAKSI =====
+function hapusTransaksi(no) {
+  if (!confirm('Yakin ingin menghapus transaksi ini?')) return;
+
+  transactions = transactions.filter(t => t.no !== no);
+
+  localStorage.setItem(
+    'transactions',
+    JSON.stringify(transactions)
+  );
+
+  renderTrxTable();
+  showToast('🗑️ Transaksi berhasil dihapus');
+}
+function lihatDetailTransaksi(no){
+  const trx = transactions.find(t => t.no === no);
+
+  if(!trx){
+    showToast('Data transaksi tidak ditemukan');
+    return;
+  }
+
+  alert(
+    'No Transaksi : ' + trx.no + '\n' +
+    'Tanggal : ' + trx.tgl + '\n' +
+    'Kasir : ' + trx.kasir + '\n' +
+    'Total : Rp ' + trx.total.toLocaleString('id-ID') + '\n' +
+    'Pembayaran : ' + trx.pay
+  );
+}
+
+function cetakTransaksi(no){
+  showToast('🖨️ Cetak transaksi ' + no);
+  window.print();
+}
+
+// ===== TRANSAKSI TABLE =====
+function renderTrxTable() {
+  const sample = transactions;
+
+  document.getElementById('tbody-trx').innerHTML = sample.map(t=>`
+    <tr>
+      <td style="font-family:var(--mono);font-weight:600;color:var(--green-dark);">${t.no}</td>
+      <td>${t.tgl}</td>
+      <td>${t.kasir}</td>
+      <td>${t.items} item</td>
+      <td style="font-family:var(--mono);font-weight:700;color:var(--green-mid);">
+        Rp ${t.total.toLocaleString('id-ID')}
+      </td>
+      <td><span class="badge blue">${t.pay}</span></td>
+      <td><span class="badge ok">${t.status}</span></td>
+      <td>
+        <div class="action-btns">
+          <div class="icon-btn edit" title="Detail" onclick="lihatDetailTransaksi('${t.no}')">🔍</div>
+          <div class="icon-btn edit" title="Cetak" onclick="cetakTransaksi('${t.no}')">🖨️</div>
+          <div class="icon-btn del" title="Hapus" onclick="hapusTransaksi('${t.no}')">🗑️</div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  document.getElementById('pag-trx-info').textContent =
+    `Menampilkan 1 - ${sample.length} dari ${sample.length} data`;
+
+  document.getElementById('pag-trx').innerHTML =
+    `<div class="pg-btn active">1</div>`;
+}
+// ===== TABLE FILTER =====
+function filterTable(tblId, q) {
+  const rows = document.querySelectorAll(`#${tblId} tbody tr`);
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none'; });
+}
+
+// ===== MODAL =====
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); }));
+
+// ===== SAVE MODAL DATA =====
+function saveProduk() {
+
+  const nama = document.getElementById('mp-nama').value;
+  const kategori = document.getElementById('mp-kat').value;
+  const harga = parseInt(document.getElementById('mp-harga').value);
+  const stok = parseInt(document.getElementById('mp-stok').value);
+
+  if(!nama || isNaN(harga) || isNaN(stok)){
+    showToast('⚠️ Lengkapi data produk!');
+    return;
+  }
+
+  PRODUCTS.push({
+    id: Date.now(),
+    name: nama,
+    cat: kategori,
+    price: harga,
+    stock: stok,
+    emoji: '📦',
+    min: 5
+  });
+
+  stokData.push({
+    id: Date.now(),
+    name: nama,
+    satuan: 'pcs',
+    stok: stok,
+    min: 5
+  });
+  localStorage.setItem('produk', JSON.stringify(PRODUCTS));
+localStorage.setItem('stok', JSON.stringify(stokData));
+
+  renderProdukTable();
+  renderProducts();
+  renderStokTable();
+
+  closeModal('modal-produk');
+
+  showToast('✅ Produk berhasil ditambahkan!');
+}
+function saveStok() {
+  const n=document.getElementById('ms-nama').value;
+  if(!n){showToast('⚠️ Nama bahan wajib diisi!');return;}
+  showToast('✅ Stok berhasil diperbarui!');
+  closeModal('modal-stok');
+  document.getElementById('ms-nama').value='';
+  document.getElementById('ms-stok').value='';
+  document.getElementById('ms-min').value='';
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// Keyboard shortcut: Enter on login
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+});
+function tambahBarang() {
+
+  const nama = document.getElementById('ms-nama').value;
+  const satuan = document.getElementById('ms-satuan').value;
+  const harga = parseInt(document.getElementById('ms-harga').value);
+  const stok = parseInt(document.getElementById('ms-stok').value);
+  const min = parseInt(document.getElementById('ms-min').value);
+
+  if(!nama || isNaN(harga) || isNaN(stok) || isNaN(min)) {
+    alert('Lengkapi data barang!');
+    return;
+  }
+
+  // MODE EDIT
+  if(editStokIndex >= 0){
+
+    stokData[editStokIndex].name = nama;
+    stokData[editStokIndex].satuan = satuan;
+    stokData[editStokIndex].stok = stok;
+    stokData[editStokIndex].min = min;
+
+    const produk = PRODUCTS.find(
+      p => p.name === stokData[editStokIndex].name
+    );
+
+    if(produk){
+      produk.name = nama;
+      produk.stock = stok;
+      produk.min = min;
+      produk.price = harga;
+    }
+
+    localStorage.setItem('produk', JSON.stringify(PRODUCTS));
+    localStorage.setItem('stok', JSON.stringify(stokData));
+
+    renderProdukTable();
+    renderProducts();
+    renderStokTable();
+
+    editStokIndex = -1;
+
+    closeModal('modal-stok');
+
+    showToast('✅ Data stok berhasil diperbarui');
+
+    return;
+  }
+
+  // MODE TAMBAH
+  PRODUCTS.push({
+    id: PRODUCTS.length + 1,
+    name: nama,
+    cat: 'Lainnya',
+    price: harga,
+    stock: stok,
+    emoji: '📦',
+    min: min
+  });
+
+  stokData.push({
+    id: PRODUCTS.length,
+    name: nama,
+    satuan: satuan,
+    stok: stok,
+    min: min
+  });
+
+  localStorage.setItem('produk', JSON.stringify(PRODUCTS));
+  localStorage.setItem('stok', JSON.stringify(stokData));
+
+  renderProdukTable();
+  renderProducts();
+  renderStokTable();
+
+  editStokIndex = -1;
+
+  closeModal('modal-stok');
+
+  showToast('✅ Barang berhasil ditambahkan!');
+}
+</script>
+</body>
+</html>
